@@ -1,6 +1,6 @@
 # WebCollectives : A lightweight Web Crawler and Web Content Extractor in Java
 
-![Original Software](![Original Software](![](https://github.com/volkanagun/WebCollectives/blob/master/image.png)))
+![WebCollectives](https://github.com/volkanagun/WebCollectives/blob/master/image.png)
 
 WebCollectives is a crawler and content extractor written in Java. It uses tree patterns for extraction and collecting links from seed pages. The main objective of WebCollectives is to match the template of the seed URL with predefined rule template and extract content from these pages. The flow of the download process such as collecting predefined pages, extracting target links and navigating those links and extracting relevant content can be easily defined. The main features of WebCollectives is given as follows:
 
