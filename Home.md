@@ -12,7 +12,8 @@ WebCollectives is a crawler and content extractor written in Java. It uses tree 
 
 Documentations contains he following content.
 
-1. Creating basic content extraction example.
-2. LookupPattern class and its options.
-3. WebSeedGenerator class and its options.
-4. WebFlow example for naviation in the Web domain.
+1. Folder hierarchy, its content, and API introduction.
+2. Creating basic content extraction example.
+3. LookupPattern class and its options.
+4. WebSeedGenerator class and its options.
+5. WebFlow example for naviation in the Web domain.
