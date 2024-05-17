@@ -16,7 +16,8 @@ The flow of defining  a crawler and extractor, the domain must be analyzed by in
 
 ```Java
 //Contructor: Type of pattern,  XML tag in the result, start regex, end regex           
-LookupPattern linkPattern = new LookupPattern(LookupOptions.URL, LookupOptions.MAINPAGE, "<div class=\"row\">", "</div>")
+LookupPattern linkPattern = new LookupPattern(LookupOptions.URL, LookupOptions.MAINPAGE, 
+  "<div class=\"row\">", "</div>")
  //same marker of start and end regex definitions
  .setStartEndMarker("<div", "</div>")
  //Sub pattern linkPattern must contains this subpattern
