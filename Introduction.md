@@ -15,7 +15,7 @@ The classes of WebCollectives can be grouped into three based on their functiona
 The flow of defining  a crawler and extractor, the domain must be analyzed by inspection mode of a Web browser. After the rules are found from the domain a LookupPattern can be defined.
 
 ```Java
-                                            //Type of pattern  //XML tag in the result   //start regex       //end regex           
+//Contructor: Type of pattern,  XML tag in the result, start regex, end regex           
 LookupPattern linkPattern = new LookupPattern(LookupOptions.URL, LookupOptions.MAINPAGE, "<div class=\"row\">", "</div>")
  //same marker of start and end regex definitions
  .setStartEndMarker("<div", "</div>")
