@@ -20,7 +20,7 @@ LookupPattern linkPattern = new LookupPattern(LookupOptions.URL, LookupOptions.M
   "<div class=\"row\">", "</div>")
  //same marker of start and end regex definitions
  .setStartEndMarker("<div", "</div>")
- //Sub pattern linkPattern must contains this subpattern
+ //Sub pattern linkPattern must contain this subpattern
  .addPattern(new LookupPattern(LookupOptions.URL, LookupOptions.ARTICLELINK, "<a href=\"", "\""));
 
 ```  
