@@ -24,7 +24,17 @@ LookupPattern linkPattern = new LookupPattern(LookupOptions.URL, LookupOptions.M
 
 ```  
    
+The LookupPattern is used to match the text between the end of start and the start of the end regex pattern. In the above example the content of the following HTML patterns will be captured.
 
+ ```
+<div class="row">  
+<a href="www.google.com/hello world"/>
+</div>
+
+<div class="row">  
+<a href="github.com/hello world"/>
+</div>
+```
 
 
 
