@@ -63,3 +63,37 @@ The linkTempalte object will  download and extract the content. Also it will sav
 * https://haberglobal.com.tr/dunya/2/
  
 Note that the string after the page number must be set to use the generation. Here it is set to `/` by .setNextPageSuffix("/")   
+
+The link extraction can be combined end to end to another extraction template. In order to define the connection a WebFlow must be used. Here the code block given below is an example for crawling and extracting the content of the links.
+
+```java
+LookupPattern articleLookup = new LookupPattern(LookupOptions.ARTICLE, LookupOptions.ARTICLETEXT, 
+                 "<div class=\"content-text\"(.*?)>", "</div>")
+                 .setStartEndMarker("<div", "</div>")
+                 //extract the first appearance (nth) of this pattern
+                 .setNth(0)
+                 .addPattern(new LookupPattern(LookupOptions.ARTICLE, LookupOptions.ARTICLEPARAGRAPH, 
+                 "<(p|h2(.*?))>", "</(p|h2)>")));
+
+
+WebTemplate articleTemplate = new WebTemplate(LookupOptions.ARTICLEDIRECTORY, "article-text", domain)
+                .setType(LookupOptions.ARTICLEDOC)
+                .setMainContent(true)
+                 //Lookup every pattern if a subpattern is missing do not save the extraction
+                .setLookComplete(true)
+                 //If set to true, will delete old content in this directory.
+                .setDoDeleteStart(false)
+                .setThreadSize(1)
+                .setDoFast(false)
+                .setSleepTime(1000L)
+                .setDomain(domain)
+                 //save HTML content also to path defined by LookupOptions.HTMLDIRECTORY
+                .setHtmlSaveFolder(LookupOptions.HTMLDIRECTORY)
+                .setMainPattern(articleLookup)
+                .setForceWrite(true);
+
+        //connect links to article content extraction
+        linkTemplate.addNext(articleTemplate, LookupOptions.ARTICLELINK);
+        //use linkTemplate as the entry point
+        WebFlow flow = new WebFlow(linkTemplate);
+```
